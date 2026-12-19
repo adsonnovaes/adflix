@@ -1,14 +1,7 @@
 import React from 'react';
 import VideoIframeResponsive from './components/VideoIframeResponsive';
 import { BannerMainContainer, ContentAreaContainer, WatchButton } from './styles';
-
-function getYouTubeId(youtubeURL) {
-  return youtubeURL
-    .replace(
-      /^.*((youtu.be\/)|(v\/)|(\/u\/\w\/)|(embed\/)|(watch\?))\??v?=?([^#&?]*).*/,
-      '$7',
-    );
-}
+import { getYouTubeId } from '../../utils/url';
 
 export default function BannerMain({
   videoTitle,
@@ -16,7 +9,7 @@ export default function BannerMain({
   url,
 }) {
   const youTubeID = getYouTubeId(url);
-  const bgUrl = `https://img.youtube.com/vi/${youTubeID}/maxresdefault.jpg`;
+  const bgUrl = youTubeID ? `https://img.youtube.com/vi/${youTubeID}/maxresdefault.jpg` : '';
 
   return (
     <BannerMainContainer backgroundImage={bgUrl}>
