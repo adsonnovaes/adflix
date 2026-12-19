@@ -2,27 +2,22 @@ import config from '../config';
 
 const URL_CATEGORIES = `${config.URL_BACK}/categoria`;
 
-function getAll(){
-    return fetch(`${URL_CATEGORIES}`).then( async (answerServer) => {
-    if(answerServer.ok){
-        const answer = await answerServer.json();
-        return answer;}
-    });
-
+async function parseResponse(answerServer) {
+  if (!answerServer.ok) {
     throw new Error('Não foi possível o acesso');
+  }
+  return answerServer.json();
 }
 
-function getAllVideos(){
-    return fetch(`${URL_CATEGORIES}/?_embed=videos`).then( async (answerServer) => {
-    if(answerServer.ok){
-        const answer = await answerServer.json();
-        return answer;}
-    });
+function getAll() {
+  return fetch(URL_CATEGORIES).then(parseResponse);
+}
 
-    throw new Error('Não foi possível o acesso');
+function getAllVideos() {
+  return fetch(`${URL_CATEGORIES}/?_embed=videos`).then(parseResponse);
 }
 
 export default {
-    getAllVideos,
-    getAll,
-}
+  getAllVideos,
+  getAll,
+};
